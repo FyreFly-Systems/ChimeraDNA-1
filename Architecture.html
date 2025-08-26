@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recursive ComplexNet Flow Plan (Pure HTML/SVG)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Styles for the SVG elements */
+        .svg-container {
+            margin: 2rem auto;
+            padding: 1.5rem;
+            background-color: #f9fafb; /* gray-50 */
+            border-radius: 0.75rem; /* rounded-xl */
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            max-width: 900px;
+        }
+        .subgraph-title {
+            font-size: 16px;
+            font-weight: bold;
+            fill: #1f2937; /* gray-800 */
+        }
+        .node-text {
+            font-size: 12px;
+            fill: #111827; /* gray-900 */
+            text-anchor: middle;
+        }
+        .edge-label {
+            font-size: 10px;
+            fill: #4b5563; /* gray-600 */
+            text-anchor: middle;
+        }
+        .arrow {
+            stroke: #4b5563; /* gray-600 */
+            stroke-width: 1.5;
+            marker-end: url(#arrowhead);
+        }
+        .subgraph-rect {
+            fill: #f3f4f6; /* gray-100 */
+            stroke: #d1d5db; /* gray-300 */
+            stroke-width: 1;
+            rx: 8;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-6xl">
+        <h1 class="text-3xl font-bold text-center text-gray-900 mb-8">Recursive ComplexNet Model Architecture</h1>
+        
+        <!-- SVG Diagram Container -->
+        <div class="svg-container">
+            <svg width="100%" viewBox="0 0 800 1550" xmlns="http://www.w3.org/2000/svg">
+                <!-- Arrowhead Definition -->
+                <defs>
+                    <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5"
+                        markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#4b5563" />
+                    </marker>
+                </defs>
+
+                <!-- 1. Input & Embedding -->
+                <g id="subgraph-1">
+                    <rect class="subgraph-rect" x="50" y="20" width="700" height="220" />
+                    <text x="400" y="50" class="subgraph-title" text-anchor="middle">1. Input & Embedding</text>
+                    
+                    <rect fill="#e0e7ff" stroke="#a5b4fc" stroke-width="2" x="100" y="80" width="200" height="60" rx="5"/>
+                    <text x="200" y="105" class="node-text">Base DNA Sequence</text>
+                    <text x="200" y="125" class="node-text" font-size="10px">e.g., 'A', 'C', 'G', 'T'</text>
+                    
+                    <rect fill="#e0e7ff" stroke="#a5b4fc" stroke-width="2" x="500" y="80" width="200" height="60" rx="5"/>
+                    <text x="600" y="105" class="node-text">K-mer Sequence</text>
+                    <text x="600" y="125" class="node-text" font-size="10px">e.g., 'ACG', 'CGT'</text>
+
+                    <rect fill="#cde4ff" stroke="#333" stroke-width="1" x="350" y="170" width="100" height="50" rx="25"/>
+                    <text x="400" y="200" class="node-text">DualEmbedding</text>
+                </g>
+                <path class="arrow" d="M 200 140 V 170 H 350" fill="none"/>
+                <path class="arrow" d="M 600 140 V 170 H 450" fill="none"/>
+                <path class="arrow" d="M 400 220 V 260" fill="none"/>
+
+                <!-- 2. Local Feature Extraction -->
+                <g id="subgraph-2">
+                    <rect class="subgraph-rect" x="50" y="260" width="700" height="180" />
+                    <text x="400" y="290" class="subgraph-title" text-anchor="middle">2. Local Feature Extraction (CNN)</text>
+                    
+                    <rect fill="#cde4ff" stroke="#333" stroke-width="1" x="275" y="310" width="250" height="50" rx="5"/>
+                    <text x="400" y="340" class="node-text">LocalFeatureExtractionModule</text>
+                    
+                    <rect fill="#f3f4f6" stroke="#6b7280" stroke-width="1" x="250" y="380" width="300" height="50" rx="5"/>
+                    <text x="400" y="400" class="node-text">Downsampled Feature Maps ('Initial State')</text>
+                    <text x="400" y="418" class="node-text" font-size="10px">(Batch, SeqLen/2, ModelDim)</text>
+                </g>
+                <path class="arrow" d="M 400 360 V 380" fill="none"/>
+                <path class="arrow" d="M 400 430 V 460" fill="none"/>
+
+                <!-- 3. Recursive Core (UPDATED) -->
+                <g id="subgraph-3">
+                    <rect class="subgraph-rect" x="50" y="460" width="700" height="600" />
+                    <text x="400" y="490" class="subgraph-title" text-anchor="middle">3. Recursive Core (Adaptive Computation)</text>
+                    
+                    <circle cx="400" cy="530" r="30" fill="#fef3c7" stroke="#f59e0b"/>
+                    <text x="400" y="535" class="node-text">Start</text>
+                    <path class="arrow" d="M 400 560 V 580" fill="none"/>
+                    <text x="435" y="575" class="edge-label">current_state</text>
+
+                    <rect fill="#d5e8d4" stroke="#333" stroke-width="1" x="250" y="580" width="300" height="70" rx="5"/>
+                    <text x="400" y="605" class="node-text">Contextual Layers</text>
+                    <text x="400" y="625" class="node-text" font-size="10px">(Multi-Head Attention w/ RoPE & SwiGLU)</text>
+                    <path class="arrow" d="M 400 650 V 670" fill="none"/>
+                    <text x="450" y="665" class="edge-label">contextual_output</text>
+
+                    <rect fill="#ffe6cc" stroke="#333" stroke-width="1" x="250" y="670" width="300" height="50" rx="5"/>
+                    <text x="400" y="700" class="node-text">StructuredMemoryModule</text>
+                    
+                    <rect fill="#e5e7eb" stroke="#9ca3af" stroke-width="1" x="580" y="630" width="150" height="80" rx="5"/>
+                    <text x="655" y="660" class="node-text">Memory Matrix</text>
+                    <text x="655" y="678" class="node-text" font-size="10px">(Trainable Weight)</text>
+                    <path class="arrow" d="M 550 695 H 580" fill="none"/>
+                    <text x="565" y="690" class="edge-label">Reads</text>
+                    <path class="arrow" d="M 580 680 H 550" fill="none"/>
+                    <text x="565" y="665" class="edge-label">Writes</text>
+                    <path class="arrow" d="M 250 695 H 180 V 545 H 370" fill="none"/>
+                    <text x="210" y="560" class="edge-label">prev_mem_weights</text>
+
+                    <path class="arrow" d="M 400 720 V 740" fill="none"/>
+                    <text x="450" y="735" class="edge-label">memory_output</text>
+                    <rect fill="#d5e8d4" stroke="#333" stroke-width="1" x="250" y="740" width="300" height="50" rx="5"/>
+                    <text x="400" y="770" class="node-text">Cross-Attention & Fusion</text>
+                    <path class="arrow" d="M 250 615 H 150 V 765 H 250" fill="none"/>
+                    
+                    <path class="arrow" d="M 400 790 V 810" fill="none"/>
+                    <text x="440" y="805" class="edge-label">refined_state</text>
+
+                    <rect fill="#e5e7eb" stroke="#9ca3af" stroke-width="1" x="325" y="810" width="150" height="40" rx="5"/>
+                    <text x="400" y="835" class="node-text">Mean Average</text>
+                    <path class="arrow" d="M 400 850 V 870" fill="none"/>
+
+                    <rect fill="#f8cecc" stroke="#333" stroke-width="1" x="325" y="870" width="150" height="50" rx="5"/>
+                    <text x="400" y="900" class="node-text">Halting Module</text>
+                    <path class="arrow" d="M 400 920 V 940" fill="none"/>
+                    <text x="445" y="935" class="edge-label">halting_prob</text>
+
+                    <path d="M 350 960 L 400 940 L 450 960 L 400 980 Z" fill="#fff" stroke="#333" stroke-width="1"/>
+                    <text x="400" y="963" class="node-text" font-size="10px">Ponder?</text>
+
+                    <path class="arrow" d="M 350 960 H 150 V 530 H 370" fill="none"/>
+                    <text x="130" y="745" class="edge-label" transform="rotate(-90 130 745)">Yes (Loop)</text>
+
+                    <path class="arrow" d="M 550 765 H 625 V 975 H 580" fill="none" />
+                    <text x="590" y="870" class="edge-label">state * prob</text>
+                    <rect fill="#e5e7eb" stroke="#9ca3af" stroke-width="1" x="580" y="950" width="180" height="50" rx="5"/>
+                    <text x="670" y="980" class="node-text">Accumulate Weighted State</text>
+                    
+                    <path class="arrow" d="M 400 980 V 1010" fill="none"/>
+                    <text x="420" y="1000" class="edge-label">No</text>
+                    <circle cx="400" cy="1030" r="30" fill="#fecaca" stroke="#dc2626"/>
+                    <text x="400" y="1035" class="node-text">End</text>
+                </g>
+                <path class="arrow" d="M 400 1060 V 1090" fill="none"/>
+
+                <!-- 4. Output Generation -->
+                <g id="subgraph-4">
+                    <rect class="subgraph-rect" x="50" y="1090" width="700" height="230" />
+                    <text x="400" y="1120" class="subgraph-title" text-anchor="middle">4. Output Generation</text>
+                    
+                    <rect fill="#f3f4f6" stroke="#6b7280" stroke-width="1" x="250" y="1140" width="300" height="50" rx="5"/>
+                    <text x="400" y="1170" class="node-text">Sum Accumulated States</text>
+                    <path class="arrow" d="M 400 1190 V 1210" fill="none"/>
+
+                    <rect fill="#cde4ff" stroke="#333" stroke-width="1" x="300" y="1210" width="200" height="50" rx="5"/>
+                    <text x="400" y="1240" class="node-text">Upsampler</text>
+                    <path class="arrow" d="M 400 1260 V 1280" fill="none"/>
+
+                    <rect fill="#d1fae5" stroke="#10b981" stroke-width="2" x="275" y="1280" width="250" height="50" rx="25"/>
+                    <text x="400" y="1305" class="node-text">Output Logits</text>
+                    <text x="400" y="1320" class="node-text" font-size="10px">Prediction for next base</text>
+                </g>
+                <path class="arrow" d="M 400 1330 V 1360" fill="none"/>
+
+                <!-- 5. Loss Calculation -->
+                <g id="subgraph-5">
+                    <rect class="subgraph-rect" x="50" y="1360" width="700" height="120" />
+                    <text x="400" y="1390" class="subgraph-title" text-anchor="middle">5. Loss Calculation</text>
+                    
+                    <rect fill="#fef2f2" stroke="#ef4444" stroke-width="1" x="150" y="1410" width="150" height="50" rx="5"/>
+                    <text x="225" y="1440" class="node-text">Task Loss</text>
+                    
+                    <rect fill="#fffbeb" stroke="#f59e0b" stroke-width="1" x="500" y="1410" width="150" height="50" rx="5"/>
+                    <text x="575" y="1440" class="node-text">Ponder Loss</text>
+
+                    <path d="M 400 1360 H 225 V 1410" class="arrow" fill="none"/>
+                    <path d="M 475 895 H 575 V 1410" class="arrow" fill="none"/>
+                </g>
+            </svg>
+        </div>
+    </div>
+
+</body>
+</html>
